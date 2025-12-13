@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio de TI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav a, nav button {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 1rem;
+    }
+
+    nav a:hover, nav button:hover {
+      color: #0ea5e9;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 20px 50px; /* topo para navbar */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 50px;
+      background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    /* Cards */
+    .portfolio-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      min-height: 60px;
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-overlay {
+      transform: translateY(0);
+    }
+
+    .card-overlay a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .card-overlay a:hover {
+      background: #0ea5e9;
+      transform: scale(1.05);
+    }
+
+    /* Diferenciação de cores por área */
+    #programacao .card-content h3 { color: #38bdf8; }
+    #ciencias-dados .card-content h3 { color: #34d399; }
+    #redes .card-content h3 { color: #f87171; }
+
+    /* Seção contato */
+    #contato form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    /* Botão de baixar CV */
+    .download-cv {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border-radius: 8px;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .download-cv:hover {
+      background: #f59e0b;
+      transform: scale(1.05);
+    }
+
+    .cursos{
+      padding: 5px;
+    }
+
+
+  </style>
+</head>
+
+</script>
+
+<body>
+
+  <nav>
+    <a href="#sobremim">Sobre</a>
+    <a href="#programacao">Programação</a>
+    <a href="#ciencias-dados">Ciências de Dados</a>
+    <a href="#redes">Redes de Computadores</a>
+    <a href="#contato">Contato</a>
+    <button onclick="window.location.href='completos/Cc_C.pdf'" class="download-cv">Baixar CV</button>
+  </nav>
+
+   <!-- Sobre Mim -->
+  <section id="sobremim">
+    <h1>Anacleto Demétrio da Silva Manuel</h1>
+    <img src="completos/imagem_sobre.jpeg" style="width:200px; border-radius:50%; margin-bottom:20px;" alt="">
+    <div class="portfolio-container">
+  <div class="card">
+            <div class="card-content">
+
+          <h3>Sobre Mim:</h3>
+          <p>Sou o Anacleto Demétrio da Silva Manuel, estudante apaixonado por Tecnologia da Informação no <strong>Instituto de Telecomunicações - ITEL</strong>, actualmente Finalista do curso Técnico de Informática.</p>
+          <p style="padding: 5px;">Interesses: <br>
+            <strong>1. Redes de Computadores</strong>
+            <strong>2. Desenvolvimento de Software multiplataforma</strong>
+            <strong>3. Análise de Dados</strong>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="card">
+                <div class="card-content">
+
+          <h3>Meu Objectivo:</h3>
+          <p>Atuar como Desenvolvedor Full Stack / Analista de Redes, aplicando meus conhecimentos em
+programação, administração de redes e desenvolvimento de sistemas web multiplataforma para criar
+soluções tecnológicas inovadoras que otimizem processos e gerem impacto positivo. Busco contribuir
+em projetos desafiadores que envolvam automação, segurança da informação e transformação digital,
+ao mesmo tempo em que continuo expandindo minhas competências técnicas e de liderança em T.I.
+</p>
+</div>
+</div>
+        <div class="card">
+            <div class="card-content">
+          <h3>Formacões complementares:</h3>
+          <table>
+            <ul>
+
+              <h4 class="cursos">Hacker Ético - Cisco - Agosto 2025</h4>
+              <h4 class="cursos">Python 1 - Cisco - Julho 2025</h4>
+              <h4 class="cursos">Fundamentos de Redes Cisco - Cisco - Julho 2025</h4>
+              <h4 class="cursos">CCNA 2 - CISCO - Novembro 2025</h4>
+            </ul>
+    <button onclick="window.location.href='completos/hacker.pdf'" class="download-cv">Ver Certificado Hacker</button>
+    <button onclick="window.location.href='completos/python.pdf'" class="download-cv">Ver Certificado Python 1</button>
+    <button onclick="window.location.href='completos/basic.pdf'" class="download-cv">Ver Certificado Fundamentos de Redes Cisco</button>
+    <button onclick="window.location.href=''" class="download-cv">Ver Certificado CCNA 2 </button>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Programação -->
+  <section id="programacao">
+    <h1>Programação</h1>
+    <div class="portfolio-container">
+      <div class="card">
+        <img src="completos/itel.png" alt="Imagem da pág Inicial do Projecto">
+        <div class="card-content">
+          <h3>Plataforma de partilha de ficheiros</h3>
+          <p>HTML, CSS e JS moderno com interações suaves e design clean, PHP e Mysql</p>
+        </div>
+        <div class="card-overlay">
+          <a onclick="window.location.href='completos/12.pdf'" class="download-cv"target="_blank">Descrição do projecto</a>
+          <a href="#contato">Ver Código</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <h3>Minha Base de Conhecimento </h3>
+          <h4>Linguagens de programação que eu domino:</h4>
+          <p>Js,Php e sql</p>
+          <h4>Frameworks que eu domino: </h4>
+          <p>Laravel, CodeIgniter, Flutter, BootsTrap e Tailwind Css </p>
+          <h4>API: </h4>
+          <p>Rest e RestFul </p>
+          <h4>Outras Linguagens: </h4>
+          <p>HTML e Css</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Ciências de Dados -->
+  <section id="ciencias-dados">
+    <h1>Ciências de Dados</h1>
+    <div class="portfolio-container">
+      <div class="card">
+      <img src="completos/kobo.png" alt="Imagem de um form no Kobo">
+        <div class="card-content">
+          <h3>Analista de Dados</h3>
+          <p>Análise de dados com Excel,KoboCollect, Base de Dados(Mysql) e SuperSet.</p>
+          <div class="card-overlay">
+          <a href="https://ee.kobotoolbox.org/x/53djMqT4" target="_blank">Link de um form para preencher apartir do Kobo</a>
+          <a onclick="window.location.href='C:/Users/anacl/OneDrive/Documentos/people.xlsx'" class="download-cv" target="_blank" >Baixar o excel do Form</a>
+        </div>
+        </div>
+
+      </div>
+      <div class="card-content">
+          <h3>Ferramentas Utilizadas</h3>
+          <h4 class="cursos">Excel - Criacão de Forms</h4>
+        <h4 class="cursos">KoboCollect - Recolha de dados por meio de Forms</h4>
+        <h4 class="cursos">Base de Dados - Armazenar os Dados localmente provenientes do Form </h4>
+        <h4 class="cursos">SuperSet - Apresentar os dados Por meio de Dashboards</h4>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Redes de Computadores -->
+  <section id="redes">
+    <h1>Redes de Computadores</h1>
+    <div class="portfolio-container">
+      <div class="card">
+        <div class="card-content">
+          <h3>Gestão de Servidores(Proxmox e ESXi), Windows Server 2016 - 2022(ADDS, DNS, DHCP) </h3>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <h3>Protocolos que tenho dominio(Teorico e prático:)</h3>
+          <p>TCP/IP - HTTP/HTTPS - DNS - DHCP - OSPF - STP - VLANs - HSRP - ACL - NAT - VTP - EtherChannel - SSH - Telnet, entre outros...</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <h1>Contato</h1>
+    <form ">
+      <H3>932151052 | 926803031</H3>
+      <h3>anacletomanuel952@gmail.com</h3>
+      <a href="https://linkedin.com/in/anacleto-manuel-195071334" style="color: #f7faff; cursor: pointer; text-decoration: none;"  >Link do meu perfil Linkedin</a>
+    </form>
+  </section>
+
+</body>
+</html>
