@@ -3,353 +3,384 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio de TI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Anacleto Manuel | Portfólio de TI</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
+    :root {
+      --primary: #38bdf8;
+      --secondary: #8b5cf6;
+      --accent: #34d399;
+      --bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       scroll-behavior: smooth;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     body {
-      background: #0f172a;
-      color: #fff;
+      background: var(--bg);
+      background-image: 
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
-    /* Navbar */
+    /* Navbar Premium */
     nav {
       position: fixed;
       top: 0;
-      left: 0;
       width: 100%;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
       display: flex;
-      justify-content: center;
-      gap: 30px;
-      padding: 15px 0;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
-    nav a, nav button {
-      color: #38bdf8;
+    .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; }
+    .logo span { color: var(--primary); }
+
+    .nav-links { display: flex; gap: 25px; align-items: center; }
+    .nav-links a {
+      color: var(--text-dim);
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn-cv {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
       transition: all 0.3s ease;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
     }
+    .btn-cv:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4); }
 
-    nav a:hover, nav button:hover {
-      color: #0ea5e9;
-    }
-
+    /* Seções Genéricas */
     section {
-      min-height: 100vh;
-      padding: 120px 20px 50px; /* topo para navbar */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      padding: 120px 8% 80px;
+      max-width: 1300px;
+      margin: 0 auto;
     }
 
-    h1 {
-      font-size: 2.8rem;
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
       margin-bottom: 50px;
-      background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+      text-align: center;
+      background: linear-gradient(90deg, #fff, var(--primary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-align: center;
     }
 
-    /* Cards */
-    .portfolio-container {
+    /* Grid do Portfólio */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      width: 100%;
-      max-width: 1200px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
     }
 
+    /* Cards Estilizados */
     .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 30px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       position: relative;
-      background: rgba(255,255,255,0.05);
-      border-radius: 15px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
     }
 
     .card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      border-color: var(--primary);
+      background: rgba(30, 41, 59, 0.9);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
 
-    .card img {
-      width: 100%;
-      display: block;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .card-content {
-      padding: 20px;
-      text-align: center;
-    }
-
-    .card-content h3 {
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-    }
-
-    .card-content p {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      line-height: 1.4;
-      min-height: 60px;
-    }
-
-    .card-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0,0,0,0.85);
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(56, 189, 248, 0.1);
+      border-radius: 12px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding: 20px;
-      text-align: center;
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary);
+      font-size: 1.5rem;
     }
 
-    .card:hover .card-overlay {
-      transform: translateY(0);
+    .badge-date {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .card-overlay a {
-      display: inline-block;
-      margin: 10px;
-      padding: 10px 20px;
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: 600;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
+    .card h3 { margin-bottom: 12px; font-size: 1.3rem; }
+    .card p { color: var(--text-dim); font-size: 0.95rem; flex-grow: 1; margin-bottom: 20px;}
 
-    .card-overlay a:hover {
-      background: #0ea5e9;
-      transform: scale(1.05);
-    }
-
-    /* Diferenciação de cores por área */
-    #programacao .card-content h3 { color: #38bdf8; }
-    #ciencias-dados .card-content h3 { color: #34d399; }
-    #redes .card-content h3 { color: #f87171; }
-
-    /* Seção contato */
-    #contato form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      width: 100%;
-      max-width: 500px;
+    /* Botões de Ação nos Cards */
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
       background: rgba(255,255,255,0.05);
-      padding: 30px;
-      border-radius: 20px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-    }
-
-    /* Botão de baixar CV */
-    .download-cv {
-      margin-top: 20px;
-      padding: 12px 25px;
-      border-radius: 8px;
-      background: #fbbf24;
-      color: #0f172a;
-      font-weight: 600;
+      color: white;
       text-decoration: none;
-      transition: background 0.3s ease, transform 0.3s ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.3s;
     }
 
-    .download-cv:hover {
-      background: #f59e0b;
-      transform: scale(1.05);
-    }
+    .action-btn:hover { background: var(--primary); color: var(--bg); }
 
-    .cursos{
+    /* Hero/Sobre Mim */
+    .hero { text-align: center; }
+    .profile-container { position: relative; width: 180px; margin: 0 auto 30px; }
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50px;
+      object-fit: cover;
+      border: 3px solid var(--primary);
       padding: 5px;
     }
 
+    /* Especial para Programação e Dados */
+    .img-box {
+      width: 100%;
+      height: 160px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* Footer */
+    footer {
+      background: #020617;
+      padding: 80px 8% 40px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .contact-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .section-title { font-size: 1.8rem; }
+    }
   </style>
 </head>
-
-</script>
-
 <body>
 
   <nav>
-    <a href="#sobremim">Sobre</a>
-    <a href="#programacao">Programação</a>
-    <a href="#ciencias-dados"> Análise de Dados</a>
-    <a href="#redes">Redes de Computadores</a>
-    <a href="#contato">Contato</a>
-    <button onclick="window.location.href='completos/Cc_C.pdf'" class="download-cv">Baixar CV</button>
+    <div class="logo">ANACLETO<span>.TI</span></div>
+    <div class="nav-links">
+      <a href="#sobremim">Sobre</a>
+      <a href="#certificacoes">Certificações</a>
+      <a href="#programacao">Programação</a>
+      <a href="#dados">Dados</a>
+      <a href="#redes">Redes</a>
+      <a href="completos/Cc_C.pdf" class="btn-cv">Download CV</a>
+    </div>
   </nav>
 
-   <!-- Sobre Mim -->
-  <section id="sobremim">
-    <h1>Anacleto Demétrio da Silva Manuel</h1>
-    <img src="completos/imagem_sobre.jpeg" style="width:200px; border-radius:50%; margin-bottom:20px;" alt="">
-    <div class="portfolio-container">
-  <div class="card">
-            <div class="card-content">
-
-          <h3>Sobre Mim:</h3>
-          <p>Sou o Anacleto Demétrio da Silva Manuel, estudante apaixonado por Tecnologia da Informação no <strong>Instituto de Telecomunicações - ITEL</strong>, actualmente Finalista do curso Técnico de Informática.</p>
-          <p style="padding: 5px;">Interesses: <br>
-            <strong>1. Redes de Computadores</strong>
-            <strong>2. Desenvolvimento de Software multiplataforma</strong>
-            <strong>3. Análise de Dados</strong>
-          </p>
-        </div>
-
-      </div>
-
+  <section id="sobremim" class="hero">
+    <div class="profile-container">
+      <img src="completos/imagem_sobre.jpeg" class="profile-img" alt="Anacleto Manuel">
+    </div>
+    <h1 class="section-title">Anacleto Demétrio Manuel</h1>
+    <p style="max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem; color: var(--text-dim);">
+      Estudante Finalista de Informática no <strong>ITEL</strong>. 
+      Especialista em construção de infraestruturas de rede robustas e desenvolvimento de software multiplataforma.
+    </p>
+    <div class="grid">
       <div class="card">
-                <div class="card-content">
-
-          <h3>Meu Objectivo:</h3>
-          <p>Atuar como Desenvolvedor Full Stack / Analista de Redes, aplicando meus conhecimentos em
-programação, administração de redes e desenvolvimento de sistemas web multiplataforma para criar
-soluções tecnológicas inovadoras que otimizem processos e gerem impacto positivo. Busco contribuir
-em projetos desafiadores que envolvam automação, segurança da informação e transformação digital,
-ao mesmo tempo em que continuo expandindo minhas competências técnicas e de liderança em T.I.
-</p>
-</div>
-</div>
-        <div class="card">
-            <div class="card-content">
-          <h3>Formacões complementares:</h3>
-          <table>
-            <ul>
-
-              <h4 class="cursos">Hacker Ético - Cisco - Agosto 2025</h4>
-              <h4 class="cursos">Python 1 - Cisco - Julho 2025</h4>
-              <h4 class="cursos">Fundamentos de Redes Cisco - Cisco - Julho 2025</h4>
-              <h4 class="cursos">CCNA 2 - CISCO - Novembro 2025</h4>
-            </ul>
-    <button onclick="window.location.href='completos/hacker.pdf'" class="download-cv">Ver Certificado Hacker</button>
-    <button onclick="window.location.href='completos/python.pdf'" class="download-cv">Ver Certificado Python 1</button>
-    <button onclick="window.location.href='completos/basic.pdf'" class="download-cv">Ver Certificado Fundamentos de Redes Cisco</button>
-    <button onclick="window.location.href=''" class="download-cv">Ver Certificado CCNA 2 </button>
-
-          </table>
-        </div>
-
+        <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+        <h3>Meu Objetivo</h3>
+        <p>Atuar como DevOps / Analista de Redes, integrando automação e segurança para criar soluções que otimizem processos corporativos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-code-branch"></i></div>
+        <h3>Foco Técnico</h3>
+        <p>Administração de redes Cisco, Virtualização (Proxmox/ESXi) e desenvolvimento com PHP, Laravel e Python.</p>
       </div>
     </div>
   </section>
 
-  <!-- Programação -->
+  <section id="certificacoes" style="background: rgba(0,0,0,0.2);">
+    <h2 class="section-title">Formações Complementares</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <div class="badge-date">Agosto 2025</div>
+        <div class="card-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <h3>Hacker Ético</h3>
+        <p>Cisco Networking Academy - Foco em segurança ofensiva e defesa de sistemas.</p>
+        <a href="completos/hacker.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Julho 2025</div>
+        <div class="card-icon"><i class="fa-brands fa-python"></i></div>
+        <h3>Python 1</h3>
+        <p>Fundamentos de programação e automação utilizando a linguagem Python.</p>
+        <a href="completos/python.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Julho 2025</div>
+        <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+        <h3>Fundamentos Cisco</h3>
+        <p>Base sólida em topologias, protocolos e arquitetura de redes Cisco.</p>
+        <a href="completos/basic.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Dezembro 2025</div>
+        <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+        <h3>CCNA 2</h3>
+        <p>Roteamento, Switching e Wireless em níveis avançados de configuração.</p>
+        <a href="completos/CCNA.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Jeneiro 2026</div>
+        <div class="card-icon"><i class="fa-solid fa-bug-slash"></i></div>
+        <h3>Cyber Threats</h3>
+        <p>Gerenciamento de ameaças e resposta a incidentes de segurança cibernética.</p>
+        <a href="completos/ameacas.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Janeiro 2026</div>
+        <div class="card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>Análise de Dados</h3>
+        <p>Técnicas de extração, tratamento e visualização de dados para tomada de decisão.</p>
+        <a href="completos/analise.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Janeiro 2026</div>
+        <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+        <h3>CCNA3</h3>
+        <p>Especialista em <strong>Enterprise Networking, Security, and Automation</strong>. 
+    Configuração avançada de protocolos de roteamento dinâmico (<strong>OSPFv2</strong>), 
+    conceitos de segurança de rede (<strong>ACLs,NAT e VPNs</strong>) e fundamentos de 
+    <strong>Virtualização e Automação de Redes</strong> através de APIs e ferramentas de gestão.</p>
+        <a href="completos/analise.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+      <div class="card">
+        <div class="badge-date">Janeiro 2026</div>
+        <div class="card-icon"><i class="fa-solid fa-video"></i></div>
+        <h3>CCTV</h3>
+        <p>Projeção e instalação de sistemas de videovigilância escaláveis. Expertise na configuração de câmeras IP e Analógicas, gerenciamento de gravação via NVR/DVR e integração de sistemas de monitoramento à rede local para acesso remoto seguro. Foco em otimização de armazenamento, análise de pontos críticos para cobertura total e manutenção preventiva de sistemas de videovigilancia.</p>
+        <a href="completos/analise.pdf" class="action-btn">Ver Certificado</a>
+      </div>
+
+    </div>
+  </section>
+
   <section id="programacao">
-    <h1>Programação</h1>
-    <div class="portfolio-container">
+    <h2 class="section-title">Desenvolvimento</h2>
+    <div class="grid">
       <div class="card">
-        <img src="completos/itel.png" alt="Imagem da pág Inicial do Projecto">
-        <div class="card-content">
-          <h3>Plataforma de partilha de ficheiros</h3>
-          <p>HTML, CSS e JS moderno com interações suaves e design clean, PHP e Mysql</p>
-        </div>
-        <div class="card-overlay">
-          <a onclick="window.location.href='completos/12.pdf'" class="download-cv"target="_blank">Descrição do projecto</a>
-          <a href="#contato">Ver Código</a>
-        </div>
+        <div class="img-box"><img src="completos/itel.png" alt="Projeto ITEL"></div>
+        <h3>Partilha de Ficheiros</h3>
+        <p>Plataforma web moderna com PHP, MySQL e JS para gestão de documentos.</p>
+        <a href="completos/12.pdf" class="action-btn"><i class="fa-solid fa-file-lines"></i> Ver Detalhes</a>
       </div>
       <div class="card">
-        <div class="card-content">
-          <h3>Minha Base de Conhecimento </h3>
-          <h4>Linguagens de programação que eu domino:</h4>
-          <p>Js,Php e sql</p>
-          <h4>Frameworks que eu domino: </h4>
-          <p>Laravel, CodeIgniter, Flutter, BootsTrap e Tailwind Css </p>
-          <h4>API: </h4>
-          <p>Rest e RestFul </p>
-          <h4>Outras Linguagens: </h4>
-          <p>HTML e Css</p>
-        </div>
-
+        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Stack de Domínio</h3>
+        <p><strong>Linguagens:</strong> PHP, SQL, JS, HTML/CSS</p>
+        <p><strong>Frameworks:</strong> Laravel, CodeIgniter, Flutter, Bootstrap, Tailwind</p>
+        <p><strong>APIs:</strong> Rest & RestFul</p>
       </div>
     </div>
   </section>
 
-  <!-- Ciências de Dados -->
-  <section id="ciencias-dados">
-    <h1> Análise de Dados</h1>
-    <div class="portfolio-container">
+  <section id="dados" style="background: rgba(0,0,0,0.2);">
+    <h2 class="section-title">Análise de Dados</h2>
+    <div class="grid">
       <div class="card">
-      <img src="completos/kobo.png" alt="Imagem de um form no Kobo">
-        <div class="card-content">
-          <h3>Analista de Dados</h3>
-          <p>Análise de dados com Excel,KoboCollect, Base de Dados(Mysql) e SuperSet.</p>
-          <div class="card-overlay">
-          <a href="https://ee.kobotoolbox.org/x/53djMqT4" target="_blank">Link de um form para preencher apartir do Kobo</a>
-          <a onclick="window.location.href='C:/Users/anacl/OneDrive/Documentos/people.xlsx'" class="download-cv" target="_blank" >Baixar o excel do Form</a>
-        </div>
-        </div>
-
-      </div>
-      <div class="card-content">
-          <h3>Ferramentas Utilizadas</h3>
-          <h4 class="cursos">Excel - Criacão de Forms</h4>
-        <h4 class="cursos">KoboCollect - Recolha de dados por meio de Forms</h4>
-        <h4 class="cursos">Base de Dados - Armazenar os Dados localmente provenientes do Form </h4>
-        <h4 class="cursos">SuperSet - Apresentar os dados Por meio de Dashboards</h4>
+        <div class="img-box"><img src="completos/kobo.png" alt="KoboToolbox"></div>
+        <h3>Workflow de Dados</h3>
+        <p>Coleta via <strong>KoboCollect</strong>, armazenamento local em MySQL e Dashboards no <strong>Apache Superset</strong>.</p>
+        <div style="display: flex; gap: 10px;">
+            <a href="https://ee.kobotoolbox.org/x/53djMqT4" class="action-btn">Formulário Vivo</a>
+            <a href="#" class="action-btn">Excel Template</a>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- Redes de Computadores -->
   <section id="redes">
-    <h1>Redes de Computadores</h1>
-    <div class="portfolio-container">
+    <h2 class="section-title">Infraestrutura</h2>
+    <div class="grid">
       <div class="card">
-        <div class="card-content">
-          <h3>Gestão de Servidores(Proxmox e ESXi), Windows Server 2016 - 2022(ADDS, DNS, DHCP) </h3>
-        </div>
+        <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+        <h3>Virtualização & Server</h3>
+        <p>Experiência prática em Proxmox, ESXi e Windows Server (ADDS, DNS, DHCP).</p>
       </div>
       <div class="card">
-        <div class="card-content">
-          <h3>Protocolos que tenho dominio(Teorico e prático:)</h3>
-          <p>TCP/IP - HTTP/HTTPS - DNS - DHCP - OSPF - STP - VLANs - HSRP - ACL - NAT - VTP - EtherChannel - SSH - Telnet, entre outros...</p>
-        </div>
-
+        <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+        <h3>Protocolos de Rede</h3>
+        <p>Domínio em OSPF, VLANs, STP, HSRP, NAT e segurança SSH/Telnet.</p>
       </div>
     </div>
   </section>
 
-  <!-- Contato -->
-  <section id="contato">
-    <h1>Contato</h1>
-    <form ">
-      <H3>932151052 | 926803031</H3>
-      <h3>anacletomanuel952@gmail.com</h3>
-      <a href="https://linkedin.com/in/anacleto-manuel-195071334" style="color: #f7faff; cursor: pointer; text-decoration: none;"  >Link do meu perfil Linkedin</a>
-    </form>
-  </section>
+  <footer id="contato">
+    <h2 style="font-size: 2rem; margin-bottom: 10px;">Vamos trabalhar juntos?</h2>
+    <p style="color: var(--text-dim);">Entre em contato através dos canais oficiais abaixo:</p>
+    
+    <div class="contact-container">
+      <a href="https://wa.me/244932151052?text=Olá%20Anacleto,%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!" class="action-btn"><i class="fa-solid fa-phone"></i> 932 151 052</a>
+      <a href="mailto:anacletomanuel952@gmail.com" class="action-btn"><i class="fa-solid fa-envelope"></i> Email Oficial</a>
+      <a href="https://linkedin.com/in/anacleto-manuel-195071334" target="_blank" class="action-btn" style="background: #0077b5;"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    </div>
+
+    <p style="margin-top: 50px; font-size: 0.8rem; color: #475569;">
+      © 2026 Anacleto Manuel. Todos os direitos reservados.
+    </p>
+  </footer>
 
 </body>
 </html>
